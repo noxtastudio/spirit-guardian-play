@@ -6,7 +6,19 @@
     <title>Unity Web Player | Spirit Guardian</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
+  <script>
+(function () {
+  var request = Element.prototype.requestPointerLock;
+  if (!request) return;
+  Element.prototype.requestPointerLock = function () {
+    var result = request.apply(this, arguments);
+    if (result && typeof result.catch === 'function')
+      result.catch(function (e) { console.warn('Mouse capture refused by the browser: ' + (e && e.name)); });
+    return result;
+  };
+})();
+</script>
+</head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
